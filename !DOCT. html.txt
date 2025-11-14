@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce Portal</title>
+    
+    <style>
+        /* General Body & Font Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === 1. Navigation Menu === */
+        header {
+            background-color: #232f3e;
+            padding: 10px 0;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #febd69;
+        }
+
+        /* === 2. Forms (Login & Register) === */
+        .form-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            width: 45%;
+            min-width: 300px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box; /* Important for 100% width */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Error message style */
+        .error-message {
+            color: #d9534f;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* === 3. Display Items (Static Placeholders) === */
+        .content-section {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .item-list .item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .item-list .item:last-child {
+            border-bottom: none;
+        }
+        
+        .item strong {
+            color: #007bff;
+        }
+
+        .review {
+            border: 1px dashed #ccc;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        .review .user {
+            font-weight: bold;
+        }
+        
+        .review .comment {
+            margin-top: 5px;
+        }
+
+        .support-options a {
+            display: block;
+            margin: 10px 0;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .support-options a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #232f3e;
+            color: #ddd;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="nav-logo">MyEcom</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Product Items</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section class="form-section">
+            
+            <div class="form-container">
+                <h2>User Login</h2>
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit">Login</button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+            </div>
+
+            <div class="form-container">
+                <h2>User Registration</h2>
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button type="submit">Register</button>
+                    <div id="registerError" class="error-message"></div>
+                </form>
+            </div>
+        </section>
+
+
+        <section id="orders" class="content-section">
+            <h2>My Orders</h2>
+            <div class="item-list">
+                <div class="item">
+                    <strong>Order #100234</strong> - Shipped<br>
+                    Items: 1x Wireless Mouse, 1x Keyboard<br>
+                    Total: $79.99
+                </div>
+                <div class="item">
+                    <strong>Order #100211</strong> - Delivered<br>
+                    Items: 1x 4K Monitor<br>
+                    Total: $349.99
+                </div>
+            </div>
+        </section>
+
+        <section id="wishlist" class="content-section">
+            <h2>My Wishlist</h2>
+            <div class="item-list">
+                <div class="item">
+                    <strong>Noise-Cancelling Headphones</strong><br>
+                    Price: $299.00 - <a href="#">Move to Cart</a>
+                </div>
+                <div class="item">
+                    <strong>Mechanical Keyboard (RGB)</strong><br>
+                    Price: $120.00 - <a href="#">Move to Cart</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="content-section">
+            <h2>Comments & Reviews</h2>
+            <div class="review-list">
+                <div class="review">
+                    <span class="user">Jane D.</span> on <strong>Wireless Mouse</strong>
+                    <div class="comment">"Great product! The battery lasts forever. 5/5 stars."</div>
+                </div>
+                <div class="review">
+                    <span class="user">John S.</span> on <strong>4K Monitor</strong>
+                    <div class="comment">"Image quality is amazing, but the stand is a bit wobbly. 4/5 stars."</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="support" class="content-section">
+            <h2>Customer Care & Reporting</h2>
+            <div class="support-options">
+                <a href="#">Frequently Asked Questions (FAQ)</a>
+                <a href="#">Contact Support (Live Chat)</a>
+                <a href="#">Track Your Order</a>
+                <a href="#">Report an Issue with an Order</a>
+                <a href="#">Report a Website Bug</a>
+            </div>
+        </section>
+
+    </div> <footer>
+        <p>&copy; 2025 My E-Commerce Portal. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        // Wait for the DOM to be fully loaded before running the script
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // --- Login Form Validation ---
+            const loginForm = document.getElementById("loginForm");
+            const loginError = document.getElementById("loginError");
+
+            loginForm.addEventListener("submit", function(event) {
+                // Prevent the form from submitting to a server
+                event.preventDefault(); 
+                loginError.textContent = ""; // Clear previous errors
+
+                const email = loginForm.email.value.trim();
+                const password = loginForm.password.value.trim();
+
+                if (email === "" || password === "") {
+                    loginError.textContent = "Email and Password cannot be empty.";
+                } else {
+                    // In a real app, you'd send this to a server.
+                    // We'll just show a success message.
+                    loginError.style.color = "green";
+                    loginError.textContent = "Login successful! (Demo)";
+                }
+            });
+
+
+            // --- Registration Form Validation ---
+            const registerForm = document.getElementById("registerForm");
+            const registerError = document.getElementById("registerError");
+
+            registerForm.addEventListener("submit", function(event) {
+                // Prevent the form from submitting
+                event.preventDefault();
+                registerError.textContent = ""; // Clear previous errors
+                registerError.style.color = "#d9534f"; // Reset to error color
+
+                const username = registerForm.username.value.trim();
+                const email = registerForm.email.value.trim();
+                const password = registerForm.password.value.trim();
+                const confirmPassword = registerForm.confirmPassword.value.trim();
+                
+                let errors = [];
+
+                // 1. Check for empty fields
+                if (username === "" || email === "" || password === "" || confirmPassword === "") {
+                    errors.push("All fields are required.");
+                }
+
+                // 2. Basic email validation (a simple check)
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email) && email !== "") {
+                    errors.push("Please enter a valid email address.");
+                }
+
+                // 3. Check password length
+                if (password.length < 8) {
+                    errors.push("Password must be at least 8 characters long.");
+                }
+
+                // 4. Check if passwords match
+                if (password !== confirmPassword) {
+                    errors.push("Passwords do not match.");
+                }
+
+                // Display errors or success message
+                if (errors.length > 0) {
+                    registerError.textContent = errors.join(" ");
+                } else {
+                    // In a real app, you'd send this to a server.
+                    registerError.style.color = "green";
+                    registerError.textContent = "Registration successful! (Demo)";
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
